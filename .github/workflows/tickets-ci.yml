@@ -1,0 +1,42 @@
+name: Tickets Microservice CI
+
+on:
+  push:
+    branches:
+      - development
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Test and Package Tickets
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run tests
+        run: pytest -v
+
+      - name: Upload tickets artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: entradasya-ms-tickets
+          path: |
+            app/
+            migrations/
+            main.py
+            requirements.txt
+            Dockerfile
+            README.md
+          retention-days: 7
